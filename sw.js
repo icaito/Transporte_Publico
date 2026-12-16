@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rutas-tizayuca-v1';
+const CACHE_NAME = 'rutas-tizayuca-v2';
 const ARCHIVOS_CACHE = [
   './',
   './index.html',
