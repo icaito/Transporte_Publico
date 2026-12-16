@@ -1,0 +1,22 @@
+{
+  "name": "Rutas Tizayuca - Transporte Público",
+  "short_name": "Rutas Tizayuca",
+  "description": "Guía de rutas, horarios, paradas y videos del transporte público en Tizayuca, Hidalgo.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f766e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "img/ricodicaito.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "img/ricodicaito.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

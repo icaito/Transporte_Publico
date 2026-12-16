@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f766e">
+  <title>Rutas de Transporte Público - Tizayuca, Hidalgo</title>
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+  <link rel="apple-touch-icon" href="img/favicon.ico">
+
+  <!-- Leaflet CSS (Mapa gratuito OpenStreetMap) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="encabezado-contenido">
+      <a href="https://youtube.com/@icaito-ricodi-resica" target="_blank" rel="noopener noreferrer">
+      <img src="img/ricodicaito.jpg" alt="Logo ricodi" class="logo-rebote">
+      </a>
+      <div>
+        <h1>Rutas de Transporte Público</h1>
+        <p class="subtitulo">Tizayuca, Hidalgo • Horarios, paradas y recorridos</p>
+      </div>
+    </div>
+
+    <div class="buscador-contenedor">
+      <input 
+        type="text" 
+        id="buscador" 
+        placeholder="Buscar colonia, parada o ruta (ej. Huitzila, Soriana, Ruta 1)..."
+        autocomplete="off"
+      >
+      <div class="filtros">
+        <button class="btn-filtro activo" data-filtro="todas">Todas (26)</button>
+        <button class="btn-filtro" data-filtro="video">Con video</button>
+        <button class="btn-filtro" data-filtro="paradas">Paradas establecidas</button>
+        <button class="btn-filtro" id="btn-toggle-mapa">Ver mapa de Tizayuca</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor-principal">
+    <!-- Contenedor del Mapa Interactivo (Oculto al inicio para ahorrar datos) -->
+    <section id="seccion-mapa" class="mapa-caja" style="display: none;">
+      <div class="mapa-header">
+        <strong>Mapa de referencia • Tizayuca, Hidalgo</strong>
+        <button id="btn-ubicarme" type="button" class="btn-ubicacion">Mi ubicación actual</button>
+      </div>
+      <div id="mapa-tizayuca"></div>
+      <p class="mapa-ayuda">Toca "Ver en mapa" en una ruta con trazado para visualizar sus puntos.</p>
+    </section>
+
+    <div class="aviso-bienvenida">
+      Funciona incluso <strong>sin internet</strong> una vez cargada. Toca los botones de cada ruta para ver su video o paradas oficiales.
+    </div>
+
+    <p id="contador-resultados" class="contador"></p>
+    <div id="lista-rutas"></div>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="donacion-caja">
+      <h3>Apoya este proyecto comunitario</h3>
+      <p>Tu aportación voluntaria ($1 MXN o lo que gustes) ayuda a seguir grabando y actualizando las rutas de Tizayuca.</p>
+      <div class="clabe-box">
+        <span>CLABE Banco Azteca: <strong id="clabe-texto">127308013528789462</strong></span>
+        <button id="btn-copiar-clabe" type="button">Copiar CLABE</button>
+      </div>
+      <small id="mensaje-copiado" class="mensaje-copiado"></small>
+    </div>
+
+    <p class="copyright">© DERECHOS RESERVADOS D.H.R. 2025 • Desarrollado por <strong>ricodicaito</strong></p>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

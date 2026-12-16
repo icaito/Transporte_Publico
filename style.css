@@ -1,0 +1,369 @@
+:root {
+  --primario: #0f766e;
+  --primario-oscuro: #115e59;
+  --acento: #25f01e;
+  --fondo: #f1f5f9;
+  --tarjeta: #ffffff;
+  --texto: #1e293b;
+  --texto-suave: #475569;
+  --borde: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+.encabezado {
+  background: linear-gradient(rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.94)),
+              url("https://milenio.com") center/cover;
+  color: white;
+  padding: 18px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.encabezado-contenido {
+  max-width: 800px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-rebote {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid var(--acento);
+  animation: rebote 1s ease-out;
+}
+
+@keyframes rebote {
+  0%   { transform: translateY(-40px); }
+  40%  { transform: translateY(0); }
+  65%  { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+.encabezado h1 {
+  font-size: 1.2rem;
+  color: var(--acento);
+}
+
+.subtitulo {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+.buscador-contenedor {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+#buscador {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 0.98rem;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.filtros {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-filtro {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.btn-filtro.activo {
+  background: var(--acento);
+  color: #0f172a;
+  font-weight: bold;
+  border-color: var(--acento);
+}
+
+.contenedor-principal {
+  max-width: 800px;
+  margin: 16px auto;
+  padding: 0 16px;
+}
+
+/* Mapa Leaflet */
+.mapa-caja {
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.mapa-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-ubicacion {
+  background: #0284c7;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#mapa-tizayuca {
+  width: 100%;
+  height: 300px;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+.mapa-ayuda {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  margin-top: 8px;
+}
+
+.aviso-bienvenida {
+  background: #e0f2fe;
+  border-left: 4px solid #0284c7;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  margin-bottom: 12px;
+  color: #0c4a6e;
+}
+
+.contador {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  margin-bottom: 10px;
+}
+
+.ruta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.ruta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.nombre-ruta {
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge.disponible {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge.proceso {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.detalle-ruta {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  margin-bottom: 4px;
+}
+
+.acciones-ruta {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-accion {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-video {
+  background: var(--primario);
+  color: white;
+}
+
+.btn-paradas {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.btn-mapa-ruta {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.btn-whatsapp {
+  background: #25d366;
+  color: #0f172a;
+}
+
+.btn-whatsapp:hover {
+  background: #1ebe5d;
+}
+
+.video-ruta {
+  margin-top: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+}
+
+.video-ruta iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  display: block;
+}
+
+.paradas-panel {
+  margin-top: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.paradas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 600px) {
+  .paradas-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.paradas-columna h4 {
+  font-size: 0.85rem;
+  color: var(--primario);
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--borde);
+  padding-bottom: 4px;
+}
+
+.paradas-columna ol {
+  padding-left: 20px;
+  font-size: 0.85rem;
+}
+
+.paradas-nota {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: #64748b;
+  font-style: italic;
+}
+
+.pie-pagina {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 24px 16px;
+  margin-top: 30px;
+  text-align: center;
+}
+
+.donacion-caja {
+  max-width: 600px;
+  margin: 0 auto 16px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.donacion-caja h3 {
+  color: var(--acento);
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.donacion-caja p {
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+.clabe-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+#btn-copiar-clabe {
+  background: var(--acento);
+  color: #0f172a;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.mensaje-copiado {
+  display: block;
+  margin-top: 6px;
+  color: var(--acento);
+  font-size: 0.8rem;
+}
+
+.copyright {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
