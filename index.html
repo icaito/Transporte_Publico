@@ -40,6 +40,7 @@
         <button class="btn-filtro" data-filtro="video">Con video</button>
         <button class="btn-filtro" data-filtro="paradas">Paradas establecidas</button>
         <button class="btn-filtro" id="btn-toggle-mapa">Ver mapa de Tizayuca</button>
+        <button class="btn-filtro btn-instalar" id="btn-instalar-app">📲 Instalar App</button>
       </div>
     </div>
   </header>
@@ -54,6 +55,64 @@
       <div id="mapa-tizayuca"></div>
       <p class="mapa-ayuda">Toca "Ver en mapa" en una ruta con trazado para visualizar sus puntos.</p>
     </section>
+
+    <!-- Buscador de Trayectos y Transbordos (¿Cómo llego?) -->
+<section class="panel-herramienta">
+  <div class="panel-header" id="toggle-como-llego">
+    <h3>🧭 ¿Cómo llego? (Rutas directas y transbordos)</h3>
+    <span class="flecha">▼</span>
+  </div>
+  <div class="panel-cuerpo" id="cuerpo-como-llego" style="display: none;">
+    <div class="trayecto-inputs">
+      <input type="text" id="input-origen" placeholder="¿Dónde estás? (ej. Quma 1, Huitzila, Gasera)">
+      <input type="text" id="input-destino" placeholder="¿A dónde vas? (ej. Soriana, Sadasi, Cementos)">
+      <button type="button" id="btn-buscar-trayecto" class="btn-accion btn-video">Buscar trayecto</button>
+    </div>
+    <div id="resultado-trayecto" class="resultado-trayecto"></div>
+  </div>
+</section>
+
+<!-- Sección de Tarifas Aproximadas -->
+<section class="panel-herramienta">
+  <div class="panel-header" id="toggle-tarifas">
+    <h3>💵 Tarifas y costos aproximados</h3>
+    <span class="flecha">▼</span>
+  </div>
+  <div class="panel-cuerpo" id="cuerpo-tarifas" style="display: none;">
+    <table class="tabla-tarifas">
+      <thead>
+        <tr>
+          <th>Tipo de viaje</th>
+          <th>Costo aprox.</th>
+          <th>Notas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Pasaje mínimo local</td>
+          <td><strong>$12.00 MXN</strong></td>
+          <td>Tramos cortos dentro de Tizayuca</td>
+        </tr>
+        <tr>
+          <td>Recorrido completo / intermedio</td>
+          <td><strong>$12.00 - $12.00 MXN</strong></td>
+          <td>Tarifa unica en cualquier distancia del ramal</td>
+        </tr>
+        <tr>
+          <td>2 personas de la 3ra edad, por vuelta</td>
+          <td><strong>50% de descuento</strong></td>
+          <td>Presentando credencial INAPAM vigente</td>
+        </tr>
+        <tr>
+          <td>Niños menores de 3 años</td>
+          <td><strong>Sin costo</strong></td>
+          <td>Sin ocupar asiento individual</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="paradas-nota">* Tarifas orientativas sujetas a actualización oficial de la Secretaría de Movilidad y Transporte de Hidalgo (SEMOT).</p>
+  </div>
+</section>
 
     <div class="aviso-bienvenida">
       Funciona incluso <strong>sin internet</strong> una vez cargada. Toca los botones de cada ruta para ver su video o paradas oficiales.
