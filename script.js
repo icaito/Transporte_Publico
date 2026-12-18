@@ -36,12 +36,6 @@ const rutasTizayuca = [
     tiempo: "50 min (sujeto a retrasos externos)",
     horario: "L a S: 5:00 am a 8:00 pm (cada 12 min) | D: 7:00 am a 7:00 pm",
     url: "https://youtu.be/yGtPyt26OJc?t=2887",
-    coordenadas: [
-      [19.8585, -98.9722],
-      [19.8422, -98.9795],
-      [19.8260, -98.9868],
-      [19.8085, -98.9935]
-    ],
     paradasIda: [
       "Módulo de policía", "Textilera (1er. Puerta)", "Cementos", "Bomberos",
       "Gasolinera / Técnica", "Puente del Nuevo Tizayuca", "Domino's", "Soriana",
@@ -67,12 +61,7 @@ const rutasTizayuca = [
     nombre: "Quma 1 - Tulipanes y viceversa",
     tiempo: "35 min (sujeto a retrasos externos)",
     horario: "Todos los días: 5:20 am a 8:00 pm (cada 10 min)",
-    url: "https://youtu.be/J5oxfTI2-eI?t=4",
-    coordenadas: [
-      [19.8350, -98.9650], // Punto de inicio (Quma 1)
-      [19.8410, -98.9780], // Punto intermedio
-      [19.8480, -98.9850]  // Destino (Tulipanes)
-    ]
+    url: "https://youtu.be/J5oxfTI2-eI?t=4"
   },
   {
     numero: 3,
