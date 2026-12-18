@@ -486,100 +486,35 @@ function actualizarContadoresFiltros() {
 actualizarContadoresFiltros();
 renderizarRutas();
 
-// --- 1. Desplegables de "¿Cómo llego?" y "Tarifas" ---
-document.getElementById('toggle-como-llego').addEventListener('click', function() {
-  const cuerpo = document.getElementById('cuerpo-como-llego');
-  cuerpo.style.display = cuerpo.style.display === 'none' ? 'block' : 'none';
-});
-
-document.getElementById('toggle-tarifas').addEventListener('click', function() {
-  const cuerpo = document.getElementById('cuerpo-tarifas');
-  cuerpo.style.display = cuerpo.style.display === 'none' ? 'block' : 'none';
-});
-
-// --- 2. Buscador inteligente "¿Cómo llego?" (Directas y Transbordos) ---
-function obtenerTextoRuta(ruta) {
-  const ida = ruta.paradasIda ? ruta.paradasIda.join(' ') : '';
-  const vuelta = ruta.paradasVuelta ? ruta.paradasVuelta.join(' ') : '';
-  return (ruta.nombre + ' ' + ida + ' ' + vuelta).toLowerCase();
+// --- Desplegable de "Tarifas y costos aproximados" ---
+const toggleTarifas = document.getElementById('toggle-tarifas');
+if (toggleTarifas) {
+  toggleTarifas.addEventListener('click', function() {
+    const cuerpo = document.getElementById('cuerpo-tarifas');
+    cuerpo.style.display = cuerpo.style.display === 'none' ? 'block' : 'none';
+  });
 }
 
-document.getElementById('btn-buscar-trayecto').addEventListener('click', function() {
-  const origen = document.getElementById('input-origen').value.toLowerCase().trim();
-  const destino = document.getElementById('input-destino').value.toLowerCase().trim();
-  const resDiv = document.getElementById('resultado-trayecto');
-
-  if (!origen || !destino) {
-    resDiv.innerHTML = '<p>Escribe tanto tu punto de salida como tu destino.</p>';
-    return;
-  }
-
-  // Buscar rutas directas
-  const directas = rutasTizayuca.filter(function(r) {
-    const texto = obtenerTextoRuta(r);
-    return texto.includes(origen) && texto.includes(destino);
-  });
-
-  if (directas.length > 0) {
-    let html = '<strong>✅ Rutas directas encontradas:</strong>';
-    directas.forEach(function(r) {
-      html += '<div class="opcion-viaje"><strong>Ruta ' + r.numero + ': ' + r.nombre + '</strong><br>Horario: ' + r.horario + '</div>';
-    });
-    resDiv.innerHTML = html;
-    return;
-  }
-
-  // Si no hay directa, buscar transbordo mediante puntos de conexión comunes
-  const rutasOrigen = rutasTizayuca.filter(function(r) { return obtenerTextoRuta(r).includes(origen); });
-  const rutasDestino = rutasTizayuca.filter(function(r) { return obtenerTextoRuta(r).includes(destino); });
-
-  const puntosConexion = ['centro', 'soriana', 'cementos', 'huitzila', 'tulipanes', 'sadasi', 'el carmen', 'gasera', 'zapata', 'juzgados'];
-  let sugerencias = [];
-
-  rutasOrigen.forEach(function(r1) {
-    rutasDestino.forEach(function(r2) {
-      if (r1.numero === r2.numero) return;
-      const t1 = obtenerTextoRuta(r1);
-      const t2 = obtenerTextoRuta(r2);
-      const puntoComun = puntosConexion.find(function(p) { return t1.includes(p) && t2.includes(p); });
-      if (puntoComun && sugerencias.length < 3) {
-        sugerencias.push({ r1: r1, r2: r2, punto: puntoComun.toUpperCase() });
-      }
-    });
-  });
-
-  if (sugerencias.length > 0) {
-    let html = '<strong>🔄 No hay ruta directa, pero puedes hacer transbordo:</strong>';
-    sugerencias.forEach(function(s) {
-      html += '<div class="opcion-transbordo">';
-      html += '1️⃣ Toma <strong>Ruta ' + s.r1.numero + '</strong> (' + s.r1.nombre + ')<br>';
-      html += '2️⃣ Baja en zona <strong>' + s.punto + '</strong> y transborda a <strong>Ruta ' + s.r2.numero + '</strong> (' + s.r2.nombre + ')';
-      html += '</div>';
-    });
-    resDiv.innerHTML = html;
-  } else {
-    resDiv.innerHTML = '<p>No encontramos una coincidencia exacta. Intenta escribir una referencia más general (ej. <em>Centro</em>, <em>Soriana</em>, <em>Huitzila</em> o <em>Cementos</em>).</p>';
-  }
-});
-
-// --- 3. Botón visible "Instalar App" ---
+// --- Botón visible "Instalar App" ---
 let eventoInstalacion = null;
 const btnInstalar = document.getElementById('btn-instalar-app');
 
 window.addEventListener('beforeinstallprompt', function(e) {
   e.preventDefault();
   eventoInstalacion = e;
-  btnInstalar.style.display = 'inline-block';
+  if (btnInstalar) btnInstalar.style.display = 'inline-block';
 });
 
-btnInstalar.addEventListener('click', function() {
-  if (eventoInstalacion) {
-    eventoInstalacion.prompt();
-    eventoInstalacion.userChoice.then(function() {
-      eventoInstalacion = null;
-    });
-  } else {
-    alert('Para instalar esta app:\n\n• En Android (Chrome): Toca los 3 puntos (⋮) arriba a la derecha y elige "Instalar aplicación".\n• En iPhone (Safari): Toca el botón Compartir y elige "Agregar a inicio".\n\n(Si ya la tienes instalada, ábrela desde tu menú de aplicaciones).');
-  }
-});
+if (btnInstalar) {
+  btnInstalar.addEventListener('click', function() {
+    if (eventoInstalacion) {
+      eventoInstalacion.prompt();
+      eventoInstalacion.userChoice.then(function() {
+        eventoInstalacion = null;
+      });
+    } else {
+      alert('Para instalar esta app:\n\n• En Android (Chrome): Toca los 3 puntos (⋮) arriba a la derecha y elige "Instalar aplicación".\n• En iPhone (Safari): Toca el botón Compartir y elige "Agregar a inicio".\n\n(Si ya la tienes instalada, ábrela desde tu menú de aplicaciones).');
+    }
+  });
+}
 
